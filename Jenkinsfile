@@ -31,5 +31,12 @@ pipeline {
       }
     }
   }
-  post { success { echo "OK build $BUILD_NUMBER" } failure { echo "falló" } }
+  post { 
+	success { 
+		echo "OK build $BUILD_NUMBER" 
+	} 
+	failure { 
+		echo "falló" 
+	} 
+  }
 }
