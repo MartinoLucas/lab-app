@@ -6,7 +6,7 @@ pipeline {
   }
   stages {
     stage('Build') {
-      steps { sh 'docker build -t $IMAGE:$BUILD_NUMBER app/' }
+      steps { sh 'docker build -t $IMAGE:$BUILD_NUMBER .' }
     }
     stage('Push') {
       steps {
