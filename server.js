@@ -7,7 +7,7 @@ reg.registerMetric(hits); client.collectDefaultMetrics({ register: reg });
 
 const VERSION = process.env.VERSION || 'v1';
 app.get('/', (req,res) => { hits.inc();
-  res.json({ msg:'Hola desde el lab', version:VERSION, host:require('os').hostname() });
+  res.json({ msg:'Hola desde el lab- build 2', version:VERSION, host:require('os').hostname() });
 });
 app.get('/health', (req,res) => res.send('ok'));
 app.get('/metrics', async (req,res) => {
