@@ -23,7 +23,7 @@ pipeline {
           sh '''
             rm -rf gitops && git clone https://$PAT@$GITOPS gitops
             cd gitops
-            sed -i "s|image:.*lab-app:.*|image: $IMAGE:$BUILD_NUMBER|" app/deployment.yaml
+            sed -i "s|image:.*lab-app:.*|image: $IMAGE:$BUILD_NUMBER|" app/lab-app.yaml
             git config user.email "ci@lab"; git config user.name "jenkins"
             git commit -am "deploy build $BUILD_NUMBER" && git push
           '''
